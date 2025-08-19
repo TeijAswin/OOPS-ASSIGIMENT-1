@@ -1,0 +1,50 @@
+// Parent class
+class Person {
+    String nationality;
+
+    // Constructor in Parent class
+    Person() {
+        nationality = "Indian";
+        System.out.println("Person constructor called (Parent class).");
+    }
+}
+
+// Child class without any constructor
+class Student extends Person {
+    int age;
+    String name;
+    // No constructor written → compiler will insert:
+    // Student() {
+    //     super();  // calls Person()
+    // }
+}
+
+// Another Child class WITH user-defined constructor
+class Teacher extends Person {
+    int experience;
+    String subject;
+
+    // User-defined constructor
+    Teacher(int exp, String sub) {
+        super(); // this is also inserted automatically if not written
+        experience = exp;
+        subject = sub;
+        System.out.println("Teacher constructor called (Child class).");
+    }
+}
+
+public class ConstructorDemo {
+    public static void main(String[] args) {
+        System.out.println("---- Creating Student Object ----");
+        Student s = new Student(); // default constructor is added by compiler
+        System.out.println("Student name: " + s.name); // null (default)
+        System.out.println("Student age: " + s.age);   // 0 (default)
+        System.out.println("Student nationality: " + s.nationality); // from Person
+
+        System.out.println("\n---- Creating Teacher Object ----");
+        Teacher t = new Teacher(10, "Computer Science"); // user-defined constructor
+        System.out.println("Teacher subject: " + t.subject);
+        System.out.println("Teacher experience: " + t.experience);
+        System.out.println("Teacher nationality: " + t.nationality);
+    }
+}
